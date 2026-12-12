@@ -1307,7 +1307,7 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
     <section class="menu-esencial" id="menu">
       <div class="contenedor">
         <div class="cabecera-seccion menu-cabecera"><h2 class="titulo-seccion">Nuestro menú</h2></div>
-        <div class="categorias-pestanas" id="categorias" aria-label="Categorías de productos"></div>
+
         <div class="menu-distribucion">
           <div class="lista-productos" id="listaProductos" aria-live="polite"></div>
           <aside class="carrito-lateral" id="carritoLateral" aria-label="Tu carrito de compras">
@@ -1887,7 +1887,6 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
     const ICONOS = {Hamburguesas:"🍔",Salchipapas:"🍟",Picadas:"🍽️","Perros calientes":"🌭",Pizzas:"🍕",Asados:"🥩",Chuzopán:"🥖",Desgranados:"🌽","Jugos naturales":"🥤",Limonadas:"🍋",Adicionales:"➕"};
     const formato = valor => "$" + Number(valor).toLocaleString("es-CO");
     const carrito = new Map();
-    let categoriaActual = "Hamburguesas";
     let elegido = null;
 
     /* ========================================================
@@ -1897,7 +1896,6 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
     /* ========================================================
        CATEGORÍAS ACTIVAS - BORDE QUE CAMBIA DE COLOR
        ======================================================== */
-    const contenedorPestanas = document.getElementById("categorias");
     const contenedorProductos = document.getElementById("listaProductos");
     const buscador = document.getElementById("buscarMenu");
     const normalizar = texto => texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -1905,33 +1903,24 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
     buscador.addEventListener("keydown", evento => {
       if (evento.key === "Enter") document.getElementById("menu").scrollIntoView();
     });
-    [...new Set(PRODUCTOS.map(p=>p.categoria))].forEach(cat=>{
-      const boton=document.createElement("button");
-      boton.type="button";boton.className="pestana-menu";
-      boton.textContent=`${ICONOS[cat]||"🍽️"}  ${cat}`;
-      boton.dataset.categoria=cat;
-      boton.addEventListener("click",()=>{
-        categoriaActual=cat;buscador.value="";elegido=null;renderizarMenu();
-      });
-      contenedorPestanas.append(boton);
-    });
-
     /* ========================================================
        PLATOS 3D - CLIC LEVANTA TARJETA Y MUESTRA DESCRIPCIÓN
        ======================================================== */
     function renderizarMenu() {
       const consulta = normalizar(buscador.value.trim());
-      contenedorPestanas.querySelectorAll("button").forEach(b=>{
-        const activo=!consulta && b.dataset.categoria===categoriaActual;
-        b.classList.toggle("activa",activo);
-        b.setAttribute("aria-pressed",String(activo));
-      });
       contenedorProductos.replaceChildren();
       const visibles = PRODUCTOS.filter(p => consulta
         ? normalizar(`${p.nombre} ${p.categoria} ${p.descripcion}`).includes(consulta)
-        : p.categoria === categoriaActual);
+        : true);
       if (!visibles.length) contenedorProductos.textContent = "No encontramos platos para esa búsqueda.";
+      const secciones = new Map();
       visibles.forEach(p=>{
+        if (!secciones.has(p.categoria)) {
+          const grupo = document.createElement("div"); grupo.className="grupo-menu";
+          const tituloCategoria = document.createElement("h2"); tituloCategoria.className="titulo-categoria-corrido";
+          tituloCategoria.textContent = `${ICONOS[p.categoria] || "🍽️"} ${p.categoria}`;
+          grupo.append(tituloCategoria); contenedorProductos.append(grupo); secciones.set(p.categoria, grupo);
+        }
         const tarjeta=document.createElement("article");
         tarjeta.className="plato-item"+(elegido===p.id?" seleccionado":"");
         const fila=document.createElement("div");fila.className="plato-linea";
@@ -1964,7 +1953,7 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
           setTimeout(()=>{elegido=null;renderizarMenu();},450);
         });
         filaAcciones.append(indicacion,agregar);detalles.append(label,filaAcciones);tarjeta.append(detalles);
-        contenedorProductos.append(tarjeta);
+        secciones.get(p.categoria).append(tarjeta);
       });
     }
 
