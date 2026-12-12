@@ -1133,7 +1133,8 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
 .hero .hero-botones .boton:focus-visible{opacity:1;outline:2px solid #ffb800}
 @media(max-width:720px){.hero{aspect-ratio:2/1;height:auto;min-height:0;max-height:none;background-size:100% 100%}}
 
-</style>
+.grupo-menu { scroll-margin-top: 16px; }
+    </style>
 </head>
 
 
@@ -1308,6 +1309,7 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
       <div class="contenedor">
         <div class="cabecera-seccion menu-cabecera"><h2 class="titulo-seccion">Nuestro menú</h2></div>
 
+        <div class="categorias-pestanas" id="categorias" aria-label="Ir a una sección del menú"></div>
         <div class="menu-distribucion">
           <div class="lista-productos" id="listaProductos" aria-live="polite"></div>
           <aside class="carrito-lateral" id="carritoLateral" aria-label="Tu carrito de compras">
@@ -1898,6 +1900,21 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
        ======================================================== */
     const contenedorProductos = document.getElementById("listaProductos");
     const buscador = document.getElementById("buscarMenu");
+    const categorias = [...new Set(PRODUCTOS.map(p => p.categoria))];
+    const idCategoria = cat => 'seccion-menu-' + categorias.indexOf(cat);
+    const pestanas = document.getElementById('categorias');
+    categorias.forEach(cat => {
+      const boton = document.createElement('button');
+      boton.type = 'button'; boton.className = 'pestana-menu';
+      boton.textContent = `${ICONOS[cat] || '🍽️'} ${cat}`;
+      boton.setAttribute('aria-controls', idCategoria(cat));
+      boton.addEventListener('click', () => {
+        if (buscador.value.trim()) { buscador.value = ''; elegido = null; renderizarMenu(); }
+        pestanas.querySelectorAll('button').forEach(b => b.classList.toggle('activa', b === boton));
+        document.getElementById(idCategoria(cat))?.scrollIntoView({block:'start'});
+      });
+      pestanas.append(boton);
+    });
     const normalizar = texto => texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
     buscador.addEventListener("input", () => { elegido = null; renderizarMenu(); });
     buscador.addEventListener("keydown", evento => {
@@ -1916,7 +1933,7 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
       const secciones = new Map();
       visibles.forEach(p=>{
         if (!secciones.has(p.categoria)) {
-          const grupo = document.createElement("div"); grupo.className="grupo-menu";
+          const grupo = document.createElement("div"); grupo.className="grupo-menu"; grupo.id = idCategoria(p.categoria);
           const tituloCategoria = document.createElement("h2"); tituloCategoria.className="titulo-categoria-corrido";
           tituloCategoria.textContent = `${ICONOS[p.categoria] || "🍽️"} ${p.categoria}`;
           grupo.append(tituloCategoria); contenedorProductos.append(grupo); secciones.set(p.categoria, grupo);
