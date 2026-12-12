@@ -7,10 +7,10 @@
   <!-- =========================
        CAMBIAR PARA CADA CLIENTE
        ========================= -->
-  <title>Urban Burger | Restaurante</title>
+  <title>LEAG | Restaurante</title>
   <meta
     name="description"
-    content="Hamburguesas artesanales, bebidas, entradas y mucho sabor."
+    content="LEAG Comidas Rápidas | El antojo tiene nombre."
   >
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,8 +29,8 @@
       --fondo-3: #171717;
       --tarjeta: #191919;
 
-      --principal: #f2b51d;
-      --principal-claro: #ffd45c;
+      --principal: #ffb800;
+      --principal-claro: #ffb800;
 
       --texto: #ffffff;
       --texto-gris: #b7b7b7;
@@ -251,7 +251,7 @@
           rgba(0,0,0,.44) 67%,
           rgba(0,0,0,.20) 100%
         ),
-        url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=85&w=1800&auto=format&fit=crop");
+        url("./imagenes/hamburguesa.webp");
 
       background-size: cover;
       background-position: center;
@@ -263,7 +263,7 @@
       width: 500px;
       height: 500px;
       border-radius: 50%;
-      background: rgba(242,181,29,.10);
+      background: rgba(255,184,0,.10);
       filter: blur(100px);
       right: -100px;
       top: 60px;
@@ -282,8 +282,8 @@
       padding: 7px 14px;
       margin-bottom: 22px;
       border-radius: 999px;
-      border: 1px solid rgba(242,181,29,.35);
-      background: rgba(242,181,29,.08);
+      border: 1px solid rgba(255,184,0,.35);
+      background: rgba(255,184,0,.08);
       color: var(--principal);
       font-size: 12px;
       letter-spacing: 1.5px;
@@ -831,18 +831,18 @@
     /* =======================================================
        MENÚ ESENCIAL - CAMBIAR COLORES EN :root AL INICIO
        ======================================================= */
-    .menu-esencial {background: radial-gradient(ellipse at 15% 0%,rgba(242,181,29,.07),transparent 55%),var(--fondo-2);}
+    .menu-esencial {background: radial-gradient(ellipse at 15% 0%,rgba(255,184,0,.07),transparent 55%),var(--fondo-2);}
     .menu-cabecera {margin-bottom:32px}
     .categorias-pestanas {display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;scroll-margin-top:100px}
     .pestana-menu {cursor:pointer;display:flex;align-items:center;gap:9px;padding:13px 19px;border:1.5px solid #484848;border-radius:999px;background:#191919;color:#eee;font-weight:800;transition:border-color .25s,transform .25s,box-shadow .25s,background .25s}
     .pestana-menu:hover {border-color:var(--principal);transform:translateY(-2px)}
-    .pestana-menu.activa {border-color:var(--principal);color:var(--principal);background:#24200e;box-shadow:0 0 0 1px var(--principal),0 0 20px rgba(242,181,29,.26)}
+    .pestana-menu.activa {border-color:var(--principal);color:var(--principal);background:#24200e;box-shadow:0 0 0 1px var(--principal),0 0 20px rgba(255,184,0,.26)}
     .menu-distribucion {display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:26px;align-items:start}
     .lista-productos {background:linear-gradient(150deg,#1c1c1c,#121212);border:1px solid #3a3a3a;border-radius:22px;padding:13px;min-width:0;perspective:1100px}
     .plato-item {position:relative;padding:18px 18px;border-radius:15px;border:2px solid transparent;background:transparent;margin:3px 0;transition:transform .34s cubic-bezier(.2,.9,.2,1.1),box-shadow .34s,border-color .34s,background .34s;z-index:1}
     .plato-item:not(:last-child):after {content:"";position:absolute;left:18px;right:18px;bottom:-4px;height:1px;background:#383838}
     .plato-item:hover {border-color:#78621e;background:#25231c}
-    .plato-item.seleccionado {z-index:5;transform:translate3d(0,-6px,26px) scale(1.025);border-color:var(--principal);background:linear-gradient(110deg,#302713,#181818 65%);box-shadow:0 17px 0 -10px #9d720d,0 24px 38px #000b,0 0 25px rgba(242,181,29,.23)}
+    .plato-item.seleccionado {z-index:5;transform:translate3d(0,-6px,26px) scale(1.025);border-color:var(--principal);background:linear-gradient(110deg,#302713,#181818 65%);box-shadow:0 17px 0 -10px #9d720d,0 24px 38px #000b,0 0 25px rgba(255,184,0,.23)}
     .plato-linea {display:flex;align-items:center;gap:14px;justify-content:space-between}
     .plato-texto {min-width:0;flex:1}
     .plato-texto h3 {font-size:19px;font-weight:900;margin-bottom:4px}
@@ -916,113 +916,9 @@
     @media(prefers-reduced-motion:reduce) {.plato-item,.pestana-menu{transition:none}.plato-item.seleccionado{transform:none}}
 
   
-    .hero-burger-movil, .hero-texto-movil, .hero-icono-corona,
-    .icono-cta { display: none; }
-    @media (max-width: 720px) {
-      .beneficios { display: none; }
-      .menu-esencial { padding-top: 65px; }
-    }
-
-
-    /* ========================================================
-       INICIO MÓVIL — VERSIÓN 2 CON CARGA VERIFICADA
-       La ilustración conserva la tipografía, los íconos y la foto.
-       Los enlaces HTML se alinean encima de los botones dibujados.
-       Imagen externa: ./imagenes/portada.jpg?v=3
-       Escritorio conserva sus estilos originales.
-       ======================================================== */
     .carrito-icono-referencia { display: none; }
 
     @media (max-width: 720px) {
-      body { padding-bottom: max(72px, 18.75vw); }
-
-      /* Primeros 146 píxeles de la referencia: encabezado. */
-      html.portada-cargada header {
-        position: relative;
-        height: 16.898148vw;
-        border: 0;
-        backdrop-filter: none;
-        background: #050505 url("./imagenes/portada.jpg?v=3")
-                    left top / 100vw auto no-repeat;
-      }
-      html.portada-cargada header .nav { width: 100%; height: 100%; min-height: 0; padding: 0; }
-      html.portada-cargada header .logo {
-        position: absolute;
-        left: 4.7%; top: 18%; width: 51%; height: 64%;
-        opacity: 0;
-      }
-      html.portada-cargada header .menu-movil {
-        display: block;
-        position: absolute;
-        right: 3%; top: 12%; width: 12%; height: 75%;
-        padding: 0;
-        font-size: 0;
-        color: transparent;
-      }
-      html.portada-cargada header .nav-links { top: 100%; z-index: 1001; }
-      html.portada-cargada header .menu-movil:focus-visible,
-      html.portada-cargada header .logo:focus-visible {
-        outline: 3px solid #ffce00;
-        outline-offset: -3px;
-        opacity: 1;
-      }
-
-      /* Recorte por CSS: muestra la portada, excluye el carrito de ejemplo. */
-      html.portada-cargada .hero {
-        display: block;
-        height: 142.129630vw;
-        min-height: 0;
-        padding: 0;
-        background: #070707 url("./imagenes/portada.jpg?v=3")
-                    left -16.898148vw / 100vw auto no-repeat;
-      }
-      html.portada-cargada .hero::before, html.portada-cargada .hero::after { display: none; }
-      html.portada-cargada .hero > .contenedor,
-      html.portada-cargada .hero-contenido {
-        position: static;
-        width: 100%; max-width: none;
-        height: 100%; margin: 0; padding: 0;
-      }
-
-      /* Texto accesible: el aspecto visible está en el arte original. */
-      html.portada-cargada .hero-etiqueta, html.portada-cargada .hero h1, html.portada-cargada .hero p {
-        position: absolute;
-        width: 1px; height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-        padding: 0; margin: 0; border: 0;
-      }
-      html.portada-cargada .hero-botones { display: contents; }
-      html.portada-cargada .hero-botones a {
-        position: absolute;
-        z-index: 3;
-        display: block;
-        padding: 0; margin: 0; border: 0;
-        background: transparent;
-        box-shadow: none;
-        font-size: 0; color: transparent;
-        transform: none;
-        border-radius: 4.5vw;
-      }
-      html.portada-cargada .hero-botones .boton {
-        left: 6.134259%; top: 48.697068%;
-        width: 41.666667%; height: 6.921824%;
-      }
-      html.portada-cargada .hero-botones .boton-borde {
-        left: 6.134259%; top: 57.491857%;
-        width: 39.699074%; height: 6.677524%;
-      }
-      html.portada-cargada .hero-botones a:focus-visible {
-        outline: 3px solid white;
-        outline-offset: 3px;
-      }
-      html.portada-cargada .hero-botones a:active { background: rgb(255 255 255 / 12%); }
-      html.portada-cargada .hero-botones a:hover { transform: none; background: transparent; }
-      .beneficios { margin-top: 0; }
-      html.portada-cargada body.inicio-visible .whatsapp-flotante { visibility: hidden; }
-
-      /* Carrito real: nunca se utilizan los $42.000 impresos en la foto. */
       .barra-carrito-movil {
         display: grid;
         grid-template-columns: 1.33fr .9fr 1fr;
@@ -1030,7 +926,7 @@
         min-height: 72px;
         height: 18.75vw;
         padding: 2.8vw 2.7vw 3vw 4.7vw;
-        border-top: 2px solid #efbd29;
+        border-top: 2px solid #ffb800;
         background: linear-gradient(115deg, #101010, #0d0d0d);
         box-shadow: none;
         font-family: Arial, sans-serif;
@@ -1055,28 +951,178 @@
         min-width: 4.4vw; height: 4.4vw;
         padding: 0 .6vw;
         border-radius: 50%;
-        color: #080808; background: #ffca05;
+        color: #080808; background: #ffb800;
         font-size: 2.9vw;
       }
       #totalMovil {
         border-left: 1px solid #666;
         text-align: center;
         font-size: 4.4vw;
-        color: #ffc500;
+        color: #ffb800;
         white-space: nowrap;
       }
       .ver-carrito-movil {
         display: grid; place-items: center;
         min-height: 9vw;
         padding: 1vw;
-        border: 1px solid #e8b932;
+        border: 1px solid #ffb800;
         border-radius: 3.5vw;
         white-space: nowrap;
       }
       .whatsapp-flotante { bottom: calc(max(72px, 18.75vw) + 14px); }
     }
 
-  </style>
+
+    /* Portada de LEAG y recorrido amarillo en los bordes. */
+    :root {
+      --principal: #ffb800;
+      --principal-claro: #ffb800;
+
+    }
+
+    @property --angulo-borde {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+    @keyframes recorrido-amarillo {
+      to { --angulo-borde: 360deg; }
+    }
+
+    header { background: #080808; }
+    .logo img { display: block; width: clamp(143px, 34vw, 210px); height: auto; }
+    .hero {
+      position: relative;
+      background: #0d0d0d url("./imagenes/hamburguesa.webp") right center / auto 100% no-repeat;
+    }
+    .hero::before, .hero::after { display: none; }
+    .hero h1 { font-family: "Barlow Condensed", Impact, sans-serif; color: #fff4d8; text-transform: none; }
+    .hero h1 span { color: var(--principal-claro); }
+    .hero-etiqueta, .hero p { display: none; }
+    .hero-botones .icono-cta { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+    .hero-botones a {
+      --superficie-boton: #101010;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55em;
+      color: #f6ebd5;
+      background-color: #101010;
+    }
+    .hero-botones a:hover { color: #f6ebd5; }
+
+    .pestana-menu.activa { --superficie-boton: #24200e; color: var(--principal-claro); }
+    .elegir-plato, .ver-carrito-movil { --superficie-boton: #111; }
+    .sumar-plato, .boton-finalizar, .plato-item.seleccionado .elegir-plato {
+      --superficie-boton: #ffb800;
+      color: #111;
+    }
+    .boton-finalizar:hover { color: #111; }
+    .hero-botones a, .pestana-menu.activa, .elegir-plato,
+    .sumar-plato, .boton-finalizar, .ver-carrito-movil {
+      --borde-amarillo: conic-gradient(from var(--angulo-borde),
+        #a8750c 0deg, #a8750c 190deg, #d99a0a 235deg,
+        #ffb800 295deg, #ffb800 320deg, #a8750c 360deg);
+      border: 2px solid transparent;
+      background: linear-gradient(var(--superficie-boton), var(--superficie-boton)) padding-box,
+                  var(--borde-amarillo) border-box;
+      animation: recorrido-amarillo 4.5s linear infinite;
+      box-shadow: none;
+    }
+    .plato-item.seleccionado .elegir-plato, .elegir-plato:hover { border-color: transparent; }
+    .elegir-plato:hover { background: linear-gradient(#ffb800, #ffb800) padding-box,
+                                     var(--borde-amarillo) border-box; }
+    .hero-botones a:hover { background: linear-gradient(#17140f, #17140f) padding-box,
+                                       var(--borde-amarillo) border-box; }
+    .plato-item.seleccionado { box-shadow: 0 17px 0 -10px #9d720d, 0 24px 38px #000b; }
+    .carrito-lateral { background: #111; }
+    .carrito-pie { padding-block: 20px; }
+    .controles-cantidad button { min-width: 34px; height: 34px; }
+    .ver-carrito-movil { border-radius: 3.5vw; }
+    .menu-esencial { background: #101010; }
+    .beneficios, .whatsapp-flotante[hidden] { display: none; }
+    body.inicio-visible .whatsapp-flotante { visibility: hidden; }
+
+    @media (min-width: 721px) {
+      .hero { background-image: linear-gradient(90deg, #0d0d0d 32%, transparent 68%), url("./imagenes/hamburguesa.webp"); }
+    }
+    @media (max-width: 720px) {
+      body { padding-bottom: max(72px, 18.75vw); }
+      header { position: relative; }
+      .hero {
+        display: block;
+        height: 68.12vw;
+        min-height: 0;
+        padding: 0;
+        background: #0d0d0d;
+        border-bottom: 0;
+      }
+      .hero::before {
+        content: "";
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        filter: none;
+        background: url("./imagenes/portada.webp") center top / 100% 100% no-repeat;
+        /* Excluye los dos botones dibujados para usar los enlaces reales. */
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 83%, 42% 83%, 42% 59%, 0 59%);
+      }
+      .hero .contenedor, .hero-contenido { position: static; padding: 0; }
+      .hero-etiqueta, .hero h1, .hero p {
+        position: absolute; width: 1px; height: 1px;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+      }
+      .hero-botones { display: contents; }
+      .hero-botones a {
+        position: absolute;
+        z-index: 2;
+        left: 4.3%;
+        width: 32%;
+        height: 13%;
+        min-width: 0;
+        padding: 0 .25em;
+        border-radius: 2.6vw;
+        font-family: Arial, sans-serif;
+        font-size: clamp(12px, 3.7vw, 23px);
+        white-space: nowrap;
+      }
+      .hero-botones .boton { top: 65.5%; }
+      .hero-botones .boton-borde { top: 42%; }
+      .menu-esencial { padding-top: 36px; }
+      .barra-carrito-movil { grid-template-columns: 1.38fr .9fr 1.12fr; padding-left: 3.8vw; }
+      .resumen-carrito-movil { gap: 2.7vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-botones a, .pestana-menu.activa, .elegir-plato,
+      .sumar-plato, .boton-finalizar, .ver-carrito-movil { animation: none; }
+    }
+
+    .buscador-menu { padding-block: 12px; background: #101010; }
+    .buscador-menu input { width: 100%; padding: 10px 15px; border-radius: 999px;
+      border: 1px solid #f5e6b2; background: #111; color: #fff; font: inherit; }
+    .menu-cabecera { text-align: left; margin-bottom: 20px; }
+    .menu-cabecera h2 { color: var(--principal); font: 900 clamp(44px, 8vw, 75px)/1 "Barlow Condensed", Impact, sans-serif; }
+    .plato-texto h3 { color: var(--principal-claro); }
+    .carrito-lateral { scroll-margin-bottom: 100px; }
+    header .nav-links { display: flex; gap: clamp(12px, 4vw, 30px); }
+    @media (max-width:720px) {
+      header .logo img { width: clamp(132px, 57vw, 320px); }
+      header .nav-links { position: static; background: none; border: 0; padding: 0; flex-direction: row; width: auto; }
+      header .nav-links a { font-size: clamp(11px, 3.2vw, 16px); padding: 0; }
+      header .menu-movil { display: none; }
+      .hero-botones .icono-cta { display: none; }
+    }
+  
+header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
+.hero{background:#0b0b0b;min-height:clamp(350px,48vw,620px);height:auto;display:flex;align-items:center;isolation:isolate}
+.hero::before{display:block;position:absolute;inset:0 0 0 auto;width:56%;height:100%;background:linear-gradient(90deg,#0b0b0b 0%,transparent 24%),url('./imagenes/hamburguesa.webp') center/cover no-repeat;clip-path:none;filter:none;border-radius:0;z-index:-1}
+.hero::after{display:block;position:absolute;inset:0 auto 0 25%;width:28%;height:100%;background:url('./imagenes/leon.webp') center/contain no-repeat;opacity:.18;z-index:-1;pointer-events:none}
+.hero .contenedor,.hero-contenido{position:relative;padding:55px 0}.hero-contenido{max-width:55%}.hero h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:clamp(42px,7vw,90px);color:white;letter-spacing:-1px}.hero-botones{display:flex}.hero-botones a{position:static;width:auto;height:auto;min-height:44px;padding:0 20px;font-size:15px;border-radius:12px}.hero-botones .icono-cta{display:inline-block}.hero-etiqueta,.hero p{display:none}.logo img{width:clamp(120px,25vw,190px);height:auto}.ingredientes-pizza{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 15px}.ingredientes-pizza strong{grid-column:1/-1;color:var(--principal);font-size:13px}.ingredientes-pizza label{margin:0;display:flex;align-items:center;gap:5px}.ingredientes-pizza input{accent-color:var(--principal);width:17px;height:17px}.carrito-en-vivo{color:var(--principal)}
+@media(max-width:720px){header{position:sticky}.hero{min-height:0;height:70vw;max-height:420px}.hero::before{width:60%}.hero::after{left:17%;width:35%}.hero .contenedor,.hero-contenido{padding:0}.hero h1{font-size:clamp(29px,8vw,55px);margin-bottom:15px}.hero-botones a{font-size:clamp(12px,3.2vw,16px);padding:0 10px;min-height:36px}.hero-botones .icono-cta{display:none}header .logo img{width:clamp(115px,35vw,190px)}}
+</style>
 </head>
 
 
@@ -1092,34 +1138,10 @@
 
       <!-- CAMBIAR NOMBRE DEL CLIENTE -->
 
-      <a href="#inicio" class="logo">
-
-        <div class="logo-icono">
-          🍔
-        </div>
-
-        <div>
-          URBAN <span>BURGER</span>
-        </div>
-
-      </a>
+      <a href="#inicio" class="logo"><img src="./imagenes/marca.webp" width="555" height="122" alt="LEAG"></a>
 
 
-      <nav class="nav-links" id="navLinks">
-
-        <a href="#inicio">Inicio</a>
-
-        <a href="#categorias">Categorías</a>
-
-        <a href="#menu">Menú</a>
-
-        <a href="#nosotros">Nosotros</a>
-
-        <a href="#ubicacion">Ubicación</a>
-
-        <a href="#redes">Redes</a>
-
-      </nav>
+      <nav class="nav-links" id="navLinks"><a href="#menu">Menú</a><a href="#ubicacion">Contacto</a></nav>
 
 
       <button
@@ -1143,6 +1165,7 @@
          HERO
          ======================================== -->
 
+    <div class="buscador-menu"><div class="contenedor"><input id="buscarMenu" type="search" aria-label="Buscar en el menú" placeholder="Buscar en el menú"></div></div>
     <section class="hero" id="inicio">
 
 
@@ -1160,8 +1183,7 @@
           <!-- CAMBIAR TEXTO PRINCIPAL -->
 
           <h1>
-            Hechas para
-            <span>disfrutar</span>
+            Un sabor<br><span>que ruge</span>
           </h1>
 
 
@@ -1176,12 +1198,10 @@
           <div class="hero-botones">
 
             <a href="#menu" class="boton">
-              <svg class="icono-cta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a8 8 0 0 1 16 0v2"/><path d="M3 11h18v5H3z"/><path d="M5 16v3h14v-3"/><path d="M2 22h20"/></svg> Ver menú ↓
+              <svg class="icono-cta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a8 8 0 0 1 16 0v2"/><path d="M3 11h18v5H3z"/><path d="M5 16v3h14v-3"/><path d="M2 22h20"/></svg> Ver menú
             </a>
 
-            <a href="#nosotros" class="boton-borde">
-              <svg class="icono-cta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Conócenos
-            </a>
+            
 
           </div>
 
@@ -1275,11 +1295,7 @@
          ====================================================== -->
     <section class="menu-esencial" id="menu">
       <div class="contenedor">
-        <div class="cabecera-seccion menu-cabecera">
-          <p class="mini-titulo">Elige, personaliza y disfruta</p>
-          <h2 class="titulo-seccion">Nuestro <span>menú digital</span></h2>
-          <p class="texto-seccion">Explora nuestras recetas, elige tus favoritos y mira tu pedido sumarse en tiempo real.</p>
-        </div>
+        <div class="cabecera-seccion menu-cabecera"><h2 class="titulo-seccion">Nuestro menú</h2></div>
         <div class="categorias-pestanas" id="categorias" aria-label="Categorías de productos"></div>
         <div class="menu-distribucion">
           <div class="lista-productos" id="listaProductos" aria-live="polite"></div>
@@ -1303,255 +1319,7 @@
          PROMOCIÓN
          ======================================== -->
 
-    <section class="promo">
-
-      <div class="contenedor">
-
-        <div class="promo-box">
-
-          <div>
-
-            <p>
-              PROMOCIÓN DESTACADA
-            </p>
-
-            <h2>
-              Combo<br>
-              especial
-            </h2>
-
-            <p>
-              Hamburguesa + papas + bebida
-            </p>
-
-          </div>
-
-
-          <div class="promo-icono">
-            🍔🔥
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================================
-         NOSOTROS
-         ======================================== -->
-
-    <section id="nosotros">
-
-      <div class="contenedor nosotros-grid">
-
-
-        <div class="nosotros-img">
-
-          <img
-            src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=85&w=1000&auto=format&fit=crop"
-            alt="Restaurante"
-          >
-
-        </div>
-
-
-        <div class="nosotros-texto">
-
-          <p class="mini-titulo">
-            Nuestra historia
-          </p>
-
-          <h2 class="titulo-seccion">
-            Cocinamos con
-            <span>pasión</span>
-          </h2>
-
-          <p>
-            Urban Burger nació con una idea sencilla:
-            preparar comida deliciosa con ingredientes frescos,
-            buenas porciones y una experiencia que haga
-            querer volver.
-          </p>
-
-          <p>
-            Esta sección está preparada para que cada cliente
-            pueda contar la historia de su restaurante,
-            negocio o emprendimiento.
-          </p>
-
-
-          <a
-            href="#ubicacion"
-            class="boton"
-          >
-            Visítanos
-          </a>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================================
-         UBICACIÓN E INFORMACIÓN
-         ======================================== -->
-
-    <section class="info" id="ubicacion">
-
-      <div class="contenedor">
-
-
-        <div class="cabecera-seccion">
-
-          <p class="mini-titulo">
-            Encuéntranos
-          </p>
-
-          <h2 class="titulo-seccion">
-            Estamos cerca de <span>ti</span>
-          </h2>
-
-        </div>
-
-
-        <div class="info-grid">
-
-
-          <div class="info-card">
-
-            <div class="info-icono">
-              📍
-            </div>
-
-            <h3>
-              Ubicación
-            </h3>
-
-            <!-- CAMBIAR PARA CADA CLIENTE -->
-
-            <p>
-              Funza, Cundinamarca
-            </p>
-
-          </div>
-
-
-          <div class="info-card">
-
-            <div class="info-icono">
-              🕒
-            </div>
-
-            <h3>
-              Horarios
-            </h3>
-
-            <!-- CAMBIAR PARA CADA CLIENTE -->
-
-            <p>
-              Lunes a domingo<br>
-              12:00 p. m. - 10:00 p. m.
-            </p>
-
-          </div>
-
-
-          <div class="info-card">
-
-            <div class="info-icono">
-              📱
-            </div>
-
-            <h3>
-              Contacto
-            </h3>
-
-            <!-- CAMBIAR PARA CADA CLIENTE -->
-
-            <p>
-              +57 300 123 4567<br>
-              restaurante@email.com
-            </p>
-
-          </div>
-
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ========================================
-         REDES SOCIALES
-         ======================================== -->
-
-    <section id="redes">
-
-      <div class="contenedor">
-
-
-        <div class="cabecera-seccion">
-
-          <p class="mini-titulo">
-            Síguenos
-          </p>
-
-          <h2 class="titulo-seccion">
-            Encuéntranos en <span>redes</span>
-          </h2>
-
-          <p class="texto-seccion">
-            Conoce nuestras novedades,
-            promociones y productos.
-          </p>
-
-        </div>
-
-
-        <div class="redes-grid">
-
-
-          <!-- CAMBIAR LINKS PARA CADA CLIENTE -->
-
-          <a
-            class="red-social"
-            href="https://instagram.com"
-            target="_blank"
-          >
-            📸 Instagram
-          </a>
-
-
-          <a
-            class="red-social"
-            href="https://facebook.com"
-            target="_blank"
-          >
-            👍 Facebook
-          </a>
-
-
-          <a
-            class="red-social"
-            href="https://tiktok.com"
-            target="_blank"
-          >
-            🎵 TikTok
-          </a>
-
-
-        </div>
-
-      </div>
-
-    </section>
+    <section class="info" id="ubicacion"><div class="contenedor"><h2 class="titulo-seccion">Contacto</h2><p id="estadoContacto">WhatsApp de pedidos pendiente de configurar.</p></div></section>
 
 
   </main>
@@ -1562,120 +1330,10 @@
        ======================================== -->
 
   <footer>
-
     <div class="contenedor">
-
-
-      <div class="footer-grid">
-
-
-        <div class="footer-col">
-
-          <a href="#inicio" class="logo">
-
-            <div class="logo-icono">
-              🍔
-            </div>
-
-            <div>
-              URBAN <span>BURGER</span>
-            </div>
-
-          </a>
-
-          <p style="margin-top: 18px;">
-            Comida fresca, sabor increíble
-            y una experiencia para repetir.
-          </p>
-
-        </div>
-
-
-        <div class="footer-col">
-
-          <h3>
-            Navegación
-          </h3>
-
-          <a href="#inicio">
-            Inicio
-          </a>
-
-          <a href="#menu">
-            Menú
-          </a>
-
-          <a href="#nosotros">
-            Nosotros
-          </a>
-
-          <a href="#ubicacion">
-            Ubicación
-          </a>
-
-        </div>
-
-
-        <div class="footer-col">
-
-          <h3>
-            Menú
-          </h3>
-
-          <a href="#menu">
-            Hamburguesas
-          </a>
-
-          <a href="#menu">
-            Bebidas
-          </a>
-
-          <a href="#menu">
-            Entradas
-          </a>
-
-          <a href="#menu">
-            Postres
-          </a>
-
-        </div>
-
-
-        <div class="footer-col">
-
-          <h3>
-            Contacto
-          </h3>
-
-          <!-- CAMBIAR -->
-
-          <p>
-            📞 +57 300 123 4567
-          </p>
-
-          <p>
-            📍 Funza, Cundinamarca
-          </p>
-
-          <p>
-            ✉ restaurante@email.com
-          </p>
-
-        </div>
-
-
-      </div>
-
-
-      <div class="copyright">
-
-        © 2026 Urban Burger · Todos los derechos reservados
-
-      </div>
-
-
+      <a href="#inicio" class="logo"><img src="./imagenes/marca.webp" width="555" height="122" alt="LEAG"></a>
+      <div class="copyright">© 2026 LEAG</div>
     </div>
-
   </footer>
 
 
@@ -1686,7 +1344,7 @@
 
   <a
     class="whatsapp-flotante"
-    href="https://wa.me/573144073259"
+    href="#ubicacion" hidden
     target="_blank"
     aria-label="WhatsApp"
   >
@@ -1775,101 +1433,447 @@
      Número conservado del sistema original del archivo recibido.
      ======================================================== */
   (() => {
-    const WHATSAPP = "573144073259";
-    const RESTAURANTE = "URBAN BURGER";
+    const WHATSAPP = "573218534851"; // Número de LEAG, con indicativo y sin espacios.
+    const RESTAURANTE = "LEAG";
 
     /* ========================================================
        PRODUCTOS - NOMBRE, RECETA, PRECIO Y CATEGORÍA
-       12 productos conservados del HTML original.
+       Productos y precios legibles de la carta de LEAG.
        Para añadir platos, copiar un objeto y cambiar sus datos.
        ======================================================== */
     const PRODUCTOS = [
-    {
-        "id": "1",
-        "categoria": "Hamburguesas",
-        "nombre": "Burger Clásica",
-        "descripcion": "Carne artesanal, queso cheddar,\n                vegetales frescos y salsa especial.",
-        "precio": 18000
-    },
-    {
-        "id": "2",
-        "categoria": "Hamburguesas",
-        "nombre": "Burger Doble",
-        "descripcion": "Doble carne, doble queso,\n                tocineta y salsa de la casa.",
-        "precio": 24000
-    },
-    {
-        "id": "3",
-        "categoria": "Hamburguesas",
-        "nombre": "Burger Especial",
-        "descripcion": "Carne artesanal, queso,\n                cebolla caramelizada y salsa premium.",
-        "precio": 22000
-    },
-    {
-        "id": "4",
-        "categoria": "Bebidas",
-        "nombre": "Limonada Natural",
-        "descripcion": "Preparada al momento\n                con limón fresco y hielo.",
-        "precio": 7000
-    },
-    {
-        "id": "5",
-        "categoria": "Bebidas",
-        "nombre": "Gaseosa",
-        "descripcion": "Diferentes sabores\n                para acompañar tu comida.",
-        "precio": 5000
-    },
-    {
-        "id": "6",
-        "categoria": "Bebidas",
-        "nombre": "Bebida Especial",
-        "descripcion": "Refrescante mezcla\n                preparada especialmente para la casa.",
-        "precio": 9000
-    },
-    {
-        "id": "7",
-        "categoria": "Entradas",
-        "nombre": "Papas Clásicas",
-        "descripcion": "Papas crocantes\n                recién preparadas.",
-        "precio": 8000
-    },
-    {
-        "id": "8",
-        "categoria": "Entradas",
-        "nombre": "Papas Especiales",
-        "descripcion": "Papas con queso,\n                salsa especial y toppings.",
-        "precio": 13000
-    },
-    {
-        "id": "9",
-        "categoria": "Entradas",
-        "nombre": "Pollo Crunch",
-        "descripcion": "Pollo crocante\n                acompañado de salsa de la casa.",
-        "precio": 16000
-    },
-    {
-        "id": "10",
-        "categoria": "Postres",
-        "nombre": "Torta de Chocolate",
-        "descripcion": "Porción suave y chocolatosa,\n                perfecta para cerrar.",
-        "precio": 10000
-    },
-    {
-        "id": "11",
-        "categoria": "Postres",
-        "nombre": "Postre de la Casa",
-        "descripcion": "Una preparación especial\n                que cambia según disponibilidad.",
-        "precio": 12000
-    },
-    {
-        "id": "12",
-        "categoria": "Postres",
-        "nombre": "Dulce Especial",
-        "descripcion": "Preparación dulce\n                perfecta para acompañar una bebida.",
-        "precio": 9000
-    }
+  {
+    "id": "leag-1",
+    "categoria": "Hamburguesas",
+    "nombre": "Hamburguesa Clásica",
+    "descripcion": "Pan, carne, queso, jamón, tomate, lechuga, papa a la francesa y salsa de la casa.",
+    "precio": 17000
+  },
+  {
+    "id": "leag-2",
+    "categoria": "Hamburguesas",
+    "nombre": "Hamburguesa Especial",
+    "descripcion": "Pan, carne, queso, jamón, tocineta, tomate, cebolla, lechuga, papa y salsa de la casa.",
+    "precio": 20000
+  },
+  {
+    "id": "leag-3",
+    "categoria": "Hamburguesas",
+    "nombre": "Hamburguesa De pollo",
+    "descripcion": "Pan, filete de pollo, queso, tomate, cebolla, lechuga, jamón, tocineta, papa a la francesa y salsa de la casa.",
+    "precio": 22000
+  },
+  {
+    "id": "leag-4",
+    "categoria": "Hamburguesas",
+    "nombre": "Hamburguesa Ranchera",
+    "descripcion": "Pan, carne, queso, jamón, tocineta, salchicha ranchera, tomate, cebolla, lechuga, papa a la francesa y salsa de la casa.",
+    "precio": 22000
+  },
+  {
+    "id": "leag-5",
+    "categoria": "Hamburguesas",
+    "nombre": "Hamburguesa Doble carne",
+    "descripcion": "Pan, doble carne, queso, jamón, tocineta, tomate, cebolla, lechuga, papa a la francesa y salsa de la casa.",
+    "precio": 24000
+  },
+  {
+    "id": "leag-6",
+    "categoria": "Hamburguesas",
+    "nombre": "Hamburguesa Lea",
+    "descripcion": "Pan, carne, pollo, queso, jamón, tocineta, chorizo, butifarra, papa a la francesa y salsa de la casa.",
+    "precio": 28000
+  },
+  {
+    "id": "leag-7",
+    "categoria": "Salchipapas",
+    "nombre": "Salchipapa Clásica",
+    "descripcion": "Papa, salchicha, lechuga, ripio de papa, queso y salsa de la casa.",
+    "precio": 16000
+  },
+  {
+    "id": "leag-8",
+    "categoria": "Salchipapas",
+    "nombre": "Salchipapa Ranchera",
+    "descripcion": "Papa, salchicha ranchera, lechuga, ripio de papa, queso y salsa de la casa.",
+    "precio": 18000
+  },
+  {
+    "id": "leag-9",
+    "categoria": "Salchipapas",
+    "nombre": "Salchipollo",
+    "descripcion": "Papa, salchicha, lechuga, ripio, queso, pollo y salsa de la casa.",
+    "precio": 20000
+  },
+  {
+    "id": "leag-10",
+    "categoria": "Salchipapas",
+    "nombre": "Ranchepollo",
+    "descripcion": "Papa, salchicha ranchera, lechuga, ripio, queso, pollo y salsa de la casa.",
+    "precio": 22000
+  },
+  {
+    "id": "leag-11",
+    "categoria": "Salchipapas",
+    "nombre": "Trifásica",
+    "descripcion": "Papa, salchicha, lechuga, ripio, queso, pollo, chorizo, butifarra y salsa de la casa.",
+    "precio": 22000
+  },
+  {
+    "id": "leag-12",
+    "categoria": "Salchipapas",
+    "nombre": "Salvaje 1",
+    "descripcion": "Papa, salchicha, lechuga, ripio, queso, pollo, chorizo, butifarra, ranchera, maíz, tocineta, jamón y salsa de la casa.",
+    "precio": 32000
+  },
+  {
+    "id": "leag-13",
+    "categoria": "Salchipapas",
+    "nombre": "Salvaje 2",
+    "descripcion": "Papa, salchicha, lechuga, ripio, queso, pollo, chorizo, butifarra, ranchera, jamón, tocineta, maíz y salsa de la casa.",
+    "precio": 52000
+  },
+  {
+    "id": "leag-14",
+    "categoria": "Salchipapas",
+    "nombre": "Salvaje Lea",
+    "descripcion": "Papa, salchicha, lechuga, ripio, queso, pollo, chorizo, butifarra, ranchera, tocineta, jamón, suiza, queso gratinado, maíz y salsa de la casa.",
+    "precio": 72000
+  },
+  {
+    "id": "leag-15",
+    "categoria": "Picadas",
+    "nombre": "Picada Personal",
+    "descripcion": "Papa a la francesa, lechuga, cebolla, tomate, Pollo, carne, chorizo, butifarra y ranchera.",
+    "precio": 22000
+  },
+  {
+    "id": "leag-16",
+    "categoria": "Picadas",
+    "nombre": "Picada Para dos",
+    "descripcion": "Papa a la francesa, lechuga, cebolla, tomate, Pollo, carne, chorizo, butifarra y ranchera.",
+    "precio": 32000
+  },
+  {
+    "id": "leag-17",
+    "categoria": "Picadas",
+    "nombre": "Picada Para cuatro",
+    "descripcion": "Papa a la francesa, lechuga, cebolla, tomate, Chorizo, butifarra, pollo, carne y ranchera.",
+    "precio": 50000
+  },
+  {
+    "id": "leag-18",
+    "categoria": "Picadas",
+    "nombre": "Picada Lea",
+    "descripcion": "Papa a la francesa, lechuga, cebolla, tomate, Pollo, carne, chorizo, butifarra, ranchera, tocineta, maíz y queso gratinado.",
+    "precio": 80000
+  },
+  {
+    "id": "leag-19",
+    "categoria": "Perros calientes",
+    "nombre": "Perro Especial",
+    "descripcion": "Salchicha, lechuga, cebolla, ripio de papa, queso rallado, queso gratinado, tocineta y papa a la francesa.",
+    "precio": 14000
+  },
+  {
+    "id": "leag-20",
+    "categoria": "Perros calientes",
+    "nombre": "Perro Americano",
+    "descripcion": "Salchicha americana, lechuga, cebolla, ripio de papa, queso rallado, queso gratinado, tocineta y papa a la francesa.",
+    "precio": 16000
+  },
+  {
+    "id": "leag-21",
+    "categoria": "Perros calientes",
+    "nombre": "Perro Ranchero",
+    "descripcion": "Salchicha ranchera, lechuga, cebolla, ripio de papa, queso rallado, queso gratinado, tocineta y papa a la francesa.",
+    "precio": 18000
+  },
+  {
+    "id": "leag-22",
+    "categoria": "Perros calientes",
+    "nombre": "Perro Suizo",
+    "descripcion": "Salchicha suiza, lechuga, cebolla, ripio de papa, queso rallado, queso gratinado, tocineta y papa a la francesa.",
+    "precio": 20000
+  },
+  {
+    "id": "leag-23",
+    "categoria": "Perros calientes",
+    "nombre": "Perripollo",
+    "descripcion": "Salchicha americana y pollo asado, lechuga, cebolla, ripio de papa, queso rallado, queso gratinado, tocineta y papa a la francesa.",
+    "precio": 20000
+  },
+  {
+    "id": "leag-24",
+    "categoria": "Perros calientes",
+    "nombre": "Perro Trifásico",
+    "descripcion": "Salchicha americana, chorizo, butifarra y pollo asado, lechuga, cebolla, ripio de papa, queso rallado, queso gratinado, tocineta y papa a la francesa.",
+    "precio": 22000
+  },
+  {
+    "id": "leag-25",
+    "categoria": "Perros calientes",
+    "nombre": "Perro Lea",
+    "descripcion": "Salchicha ranchera, maíz, pollo y carne, lechuga, cebolla, ripio de papa, queso rallado, queso gratinado, tocineta y papa a la francesa.",
+    "precio": 24000
+  },
+  {
+    "id": "leag-26",
+    "categoria": "Pizzas",
+    "nombre": "Pizza jamón y queso · Pequeña",
+    "descripcion": "Jamón y queso. Puedes añadir ingredientes a tu gusto.",
+    "precio": 12000,
+    "extra": 4000
+  },
+  {
+    "id": "leag-27",
+    "categoria": "Pizzas",
+    "nombre": "Pizza jamón y queso · Mediana",
+    "descripcion": "Jamón y queso. Puedes añadir ingredientes a tu gusto.",
+    "precio": 22000,
+    "extra": 8000
+  },
+  {
+    "id": "leag-28",
+    "categoria": "Pizzas",
+    "nombre": "Pizza jamón y queso · Familiar",
+    "descripcion": "Jamón y queso. Puedes añadir ingredientes a tu gusto.",
+    "precio": 42000,
+    "extra": 16000
+  },
+  {
+    "id": "leag-29",
+    "categoria": "Asados",
+    "nombre": "Asado Personal (pollo)",
+    "descripcion": "Pollo, papa a la francesa, lechuga, tomate y cebolla.",
+    "precio": 18000
+  },
+  {
+    "id": "leag-30",
+    "categoria": "Asados",
+    "nombre": "Asado Personal (res)",
+    "descripcion": "Res, papa a la francesa, lechuga, tomate y cebolla.",
+    "precio": 20000
+  },
+  {
+    "id": "leag-31",
+    "categoria": "Asados",
+    "nombre": "Asado Lea (pollo y carne)",
+    "descripcion": "Pollo, carne, chorizo, butifarra, ranchera, papa a la francesa, lechuga, tomate y cebolla.",
+    "precio": 25000
+  },
+  {
+    "id": "leag-32",
+    "categoria": "Chuzopán",
+    "nombre": "Chuzopán de pollo",
+    "descripcion": "Lechuga, cebolla, ripio de papa, queso rallado, pollo asado, tocineta, maíz y papa a la francesa.",
+    "precio": 16000
+  },
+  {
+    "id": "leag-33",
+    "categoria": "Chuzopán",
+    "nombre": "Chuzopán Lea",
+    "descripcion": "Lechuga, cebolla, salchicha ranchera, pollo, tocineta, maíz, ripio de papa, queso rallado, chorizo, butifarra y papa a la francesa.",
+    "precio": 22000
+  },
+  {
+    "id": "leag-34",
+    "categoria": "Desgranados",
+    "nombre": "Desgranado de Res",
+    "descripcion": "Lechuga, papa a la francesa, Trocitos de carne, maíz dulce, queso gratinado, tocineta y ripio de papa.",
+    "precio": 24000
+  },
+  {
+    "id": "leag-35",
+    "categoria": "Desgranados",
+    "nombre": "Desgranado de Pollo",
+    "descripcion": "Lechuga, papa a la francesa, Trocitos de pollo, maíz dulce, queso gratinado, tocineta y ripio de papa.",
+    "precio": 24000
+  },
+  {
+    "id": "leag-36",
+    "categoria": "Desgranados",
+    "nombre": "Desgranado de Suizo",
+    "descripcion": "Lechuga, papa a la francesa, Salchicha suiza, maíz dulce, queso gratinado, tocineta y ripio de papa.",
+    "precio": 26000
+  },
+  {
+    "id": "leag-37",
+    "categoria": "Desgranados",
+    "nombre": "Desgranado de Lea",
+    "descripcion": "Lechuga, papa a la francesa, Carne, pollo, ranchera, chorizo y butifarra, maíz dulce, queso gratinado, tocineta y ripio de papa.",
+    "precio": 30000
+  },
+  {
+    "id": "leag-38",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de mango en agua",
+    "descripcion": "",
+    "precio": 6000
+  },
+  {
+    "id": "leag-39",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de mango en leche",
+    "descripcion": "",
+    "precio": 8000
+  },
+  {
+    "id": "leag-40",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de mora en agua",
+    "descripcion": "",
+    "precio": 6000
+  },
+  {
+    "id": "leag-41",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de mora en leche",
+    "descripcion": "",
+    "precio": 8000
+  },
+  {
+    "id": "leag-42",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de maracuyá en agua",
+    "descripcion": "",
+    "precio": 6000
+  },
+  {
+    "id": "leag-43",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de maracuyá en leche",
+    "descripcion": "",
+    "precio": 8000
+  },
+  {
+    "id": "leag-44",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de fresa en agua",
+    "descripcion": "",
+    "precio": 6000
+  },
+  {
+    "id": "leag-45",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de fresa en leche",
+    "descripcion": "",
+    "precio": 8000
+  },
+  {
+    "id": "leag-46",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de guanábana en agua",
+    "descripcion": "",
+    "precio": 6000
+  },
+  {
+    "id": "leag-47",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de guanábana en leche",
+    "descripcion": "",
+    "precio": 8000
+  },
+  {
+    "id": "leag-48",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de níspero en agua",
+    "descripcion": "",
+    "precio": 6000
+  },
+  {
+    "id": "leag-49",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de níspero en leche",
+    "descripcion": "",
+    "precio": 8000
+  },
+  {
+    "id": "leag-50",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de zapote en agua",
+    "descripcion": "",
+    "precio": 6000
+  },
+  {
+    "id": "leag-51",
+    "categoria": "Jugos naturales",
+    "nombre": "Jugo de zapote en leche",
+    "descripcion": "",
+    "precio": 8000
+  },
+  {
+    "id": "leag-52",
+    "categoria": "Limonadas",
+    "nombre": "Limonada Frappé",
+    "descripcion": "",
+    "precio": 12000
+  },
+  {
+    "id": "leag-53",
+    "categoria": "Limonadas",
+    "nombre": "Limonada Natural",
+    "descripcion": "",
+    "precio": 12000
+  },
+  {
+    "id": "leag-54",
+    "categoria": "Limonadas",
+    "nombre": "Limonada De coco",
+    "descripcion": "",
+    "precio": 12000
+  },
+  {
+    "id": "leag-55",
+    "categoria": "Limonadas",
+    "nombre": "Limonada Cerezada",
+    "descripcion": "",
+    "precio": 12000
+  },
+  {
+    "id": "leag-56",
+    "categoria": "Adicionales",
+    "nombre": "Papas a la francesa",
+    "descripcion": "",
+    "precio": 8000
+  },
+  {
+    "id": "leag-57",
+    "categoria": "Adicionales",
+    "nombre": "Tocineta",
+    "descripcion": "",
+    "precio": 4000
+  },
+  {
+    "id": "leag-58",
+    "categoria": "Adicionales",
+    "nombre": "Maíz",
+    "descripcion": "",
+    "precio": 4000
+  },
+  {
+    "id": "leag-59",
+    "categoria": "Adicionales",
+    "nombre": "Queso",
+    "descripcion": "",
+    "precio": 4000
+  },
+  {
+    "id": "leag-60",
+    "categoria": "Adicionales",
+    "nombre": "Jamón",
+    "descripcion": "",
+    "precio": 4000
+  },
+  {
+    "id": "leag-61",
+    "categoria": "Adicionales",
+    "nombre": "Ranchera",
+    "descripcion": "",
+    "precio": 4000
+  }
 ];
-    const ICONOS = {Hamburguesas:"🍔", Bebidas:"🥤", Entradas:"🍟", Postres:"🍰"};
+    const ICONOS = {Hamburguesas:"🍔",Salchipapas:"🍟",Picadas:"🍽️","Perros calientes":"🌭",Pizzas:"🍕",Asados:"🥩",Chuzopán:"🥖",Desgranados:"🌽","Jugos naturales":"🥤",Limonadas:"🍋",Adicionales:"➕"};
     const formato = valor => "$" + Number(valor).toLocaleString("es-CO");
     const carrito = new Map();
     let categoriaActual = "Hamburguesas";
@@ -1878,31 +1882,25 @@
     /* ========================================================
        GUARDAR Y RECUPERAR EL CARRITO
        ======================================================== */
-    try {
-      const guardado = JSON.parse(localStorage.getItem("urban-burger-esencial-carrito") || "[]");
-      if(Array.isArray(guardado)) guardado.forEach(x => {
-        if(PRODUCTOS.some(p=>p.id===x.id) && Number.isInteger(x.cantidad) && x.cantidad>0 && x.cantidad<=100) {
-          const key = `${x.id}||${x.nota || ""}`;
-          carrito.set(key,{id:x.id,nota:String(x.nota||"").slice(0,180),cantidad:x.cantidad});
-        }
-      });
-    } catch(err) { console.warn("No se pudo recuperar el carrito",err); }
-    const guardar = () => {
-      try { localStorage.setItem("urban-burger-esencial-carrito",JSON.stringify([...carrito.values()])); } catch(err) {}
-    };
-
+    const guardar = () => {};
     /* ========================================================
        CATEGORÍAS ACTIVAS - BORDE QUE CAMBIA DE COLOR
        ======================================================== */
     const contenedorPestanas = document.getElementById("categorias");
     const contenedorProductos = document.getElementById("listaProductos");
+    const buscador = document.getElementById("buscarMenu");
+    const normalizar = texto => texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+    buscador.addEventListener("input", () => { elegido = null; renderizarMenu(); });
+    buscador.addEventListener("keydown", evento => {
+      if (evento.key === "Enter") document.getElementById("menu").scrollIntoView();
+    });
     [...new Set(PRODUCTOS.map(p=>p.categoria))].forEach(cat=>{
       const boton=document.createElement("button");
       boton.type="button";boton.className="pestana-menu";
       boton.textContent=`${ICONOS[cat]||"🍽️"}  ${cat}`;
       boton.dataset.categoria=cat;
       boton.addEventListener("click",()=>{
-        categoriaActual=cat;elegido=null;renderizarMenu();
+        categoriaActual=cat;buscador.value="";elegido=null;renderizarMenu();
       });
       contenedorPestanas.append(boton);
     });
@@ -1911,13 +1909,18 @@
        PLATOS 3D - CLIC LEVANTA TARJETA Y MUESTRA DESCRIPCIÓN
        ======================================================== */
     function renderizarMenu() {
+      const consulta = normalizar(buscador.value.trim());
       contenedorPestanas.querySelectorAll("button").forEach(b=>{
-        const activo=b.dataset.categoria===categoriaActual;
+        const activo=!consulta && b.dataset.categoria===categoriaActual;
         b.classList.toggle("activa",activo);
         b.setAttribute("aria-pressed",String(activo));
       });
       contenedorProductos.replaceChildren();
-      PRODUCTOS.filter(p=>p.categoria===categoriaActual).forEach(p=>{
+      const visibles = PRODUCTOS.filter(p => consulta
+        ? normalizar(`${p.nombre} ${p.categoria} ${p.descripcion}`).includes(consulta)
+        : p.categoria === categoriaActual);
+      if (!visibles.length) contenedorProductos.textContent = "No encontramos platos para esa búsqueda.";
+      visibles.forEach(p=>{
         const tarjeta=document.createElement("article");
         tarjeta.className="plato-item"+(elegido===p.id?" seleccionado":"");
         const fila=document.createElement("div");fila.className="plato-linea";
@@ -1936,13 +1939,15 @@
         const label=document.createElement("label");label.textContent="¿Alguna indicación para este plato?";
         const nota=document.createElement("textarea");nota.placeholder="Ejemplo: sin cebolla, salsa aparte";nota.maxLength=180;
         label.append(nota);
+        const extras=[];
+        if(p.extra){const grupo=document.createElement("div");grupo.className="ingredientes-pizza"; const encabezado=document.createElement("strong");encabezado.textContent="Pizza a tu gusto · adicionales "+formato(p.extra)+" cada uno";grupo.append(encabezado);for(const ing of ["Carne","Pollo","Tocineta","Chorizo","Butifarra","Pepperoni","Salchicha ranchera","Jamón","Queso","Champiñones","Cebolla","Piña"]){const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.value=ing;l.append(c,document.createTextNode(" "+ing));grupo.append(l);extras.push(c);c.onchange=()=>{precio.textContent=formato(p.precio+extras.filter(x=>x.checked).length*p.extra);};}detalles.append(grupo);}
         const filaAcciones=document.createElement("div");filaAcciones.className="detalle-acciones";
         const indicacion=document.createElement("span");indicacion.style.cssText="font-size:12px;color:#aaa";indicacion.textContent="Personaliza antes de agregar";
         const agregar=document.createElement("button");agregar.type="button";agregar.className="sumar-plato";agregar.textContent="🛒 Agregar al carrito";
         agregar.addEventListener("click",()=>{
-          const n=nota.value.trim();const key=`${p.id}||${n}`;
+          const elegidos=extras.filter(x=>x.checked).map(x=>x.value);const unitario=p.precio+elegidos.length*(p.extra||0);const n=[elegidos.length?"Adicionales: "+elegidos.join(", "):"",nota.value.trim()].filter(Boolean).join(" | ");const key=`${p.id}||${n}`;
           const anterior=carrito.get(key);
-          carrito.set(key,{id:p.id,nota:n,cantidad:(anterior?.cantidad||0)+1});
+          carrito.set(key,{id:p.id,nota:n,precio:unitario,cantidad:(anterior?.cantidad||0)+1});
           guardar();actualizarCarrito();volarAlCarrito(agregar);
           agregar.textContent="✓ Agregado";
           setTimeout(()=>{elegido=null;renderizarMenu();},450);
@@ -1967,7 +1972,7 @@
       if(!carrito.size){const vacio=document.createElement("p");vacio.className="carrito-vacio";vacio.textContent="Aún no has elegido productos.";lista.append(vacio);}
       carrito.forEach((item,key)=>{
         const p=PRODUCTOS.find(x=>x.id===item.id);if(!p)return;
-        cantidad+=item.cantidad;total+=p.precio*item.cantidad;
+        cantidad+=item.cantidad;total+=(item.precio??p.precio)*item.cantidad;
         const fila=document.createElement("div");fila.className="item-carrito";
         const izquierda=document.createElement("div");izquierda.style.minWidth="0";
         const nombre=document.createElement("strong");nombre.textContent=p.nombre;
@@ -1977,7 +1982,7 @@
         const numero=document.createElement("span");numero.textContent=item.cantidad;
         const mas=document.createElement("button");mas.type="button";mas.textContent="+";mas.setAttribute("aria-label",`Agregar otro ${p.nombre}`);mas.onclick=()=>modificar(key,1);
         controles.append(menos,numero,mas);izquierda.append(nombre,nota,controles);
-        const subtotal=document.createElement("span");subtotal.className="subtotal-linea";subtotal.textContent=formato(p.precio*item.cantidad);
+        const subtotal=document.createElement("span");subtotal.className="subtotal-linea";subtotal.textContent=formato((item.precio??p.precio)*item.cantidad);
         fila.append(izquierda,subtotal);lista.append(fila);
       });
       document.getElementById("cantidadCarrito").textContent=`(${cantidad})`;
@@ -2022,70 +2027,28 @@
     const entrega=document.getElementById("entregaPedido"),direccion=document.getElementById("direccionPedido"),campo=document.getElementById("campoDireccion");
     entrega.addEventListener("change",()=>{const domicilio=entrega.value==="Domicilio";campo.hidden=!domicilio;direccion.required=domicilio;});
     document.getElementById("formularioPedido").addEventListener("submit",e=>{
-      e.preventDefault();if(!carrito.size){alert("El carrito está vacío.");return;}
+      e.preventDefault();if(!WHATSAPP){alert("El WhatsApp del restaurante está pendiente de configurar.");return;}if(!carrito.size){alert("El carrito está vacío.");return;}
       const d=new FormData(e.currentTarget),lineas=[];let total=0;
       carrito.forEach(item=>{
         const p=PRODUCTOS.find(x=>x.id===item.id);if(!p)return;
-        const subtotal=p.precio*item.cantidad;total+=subtotal;
+        const subtotal=(item.precio??p.precio)*item.cantidad;total+=subtotal;
         lineas.push(`${item.cantidad} x ${p.nombre}: ${formato(subtotal)}${item.nota?`\n   Nota: ${item.nota}`:""}`);
       });
       const mensaje=[`🍔 *NUEVO PEDIDO - ${RESTAURANTE}*`,"","*PRODUCTOS*",...lineas,"",`*Subtotal:* ${formato(total)}`,"*Domicilio:* Por confirmar","",`*Nombre:* ${d.get("nombre")}`,`*Teléfono:* ${d.get("telefono")}`,`*Entrega:* ${d.get("entrega")}`,...(d.get("entrega")==="Domicilio"?[`*Dirección:* ${d.get("direccion")}`]:[]),`*Pago:* ${d.get("pago")}`,`*Observaciones:* ${d.get("notas")||"Ninguna"}`,"","Por favor confirma disponibilidad y total final. ¡Gracias!"].join("\n");
       window.location.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
     });
     const enlaceContacto=document.querySelector(".whatsapp-flotante");
-    if(enlaceContacto)enlaceContacto.href=`https://wa.me/${WHATSAPP}`;
+    if(enlaceContacto && WHATSAPP){enlaceContacto.hidden=true;enlaceContacto.href=`https://wa.me/${WHATSAPP}`;const contacto = document.createElement("a"); contacto.href = enlaceContacto.href; contacto.textContent = "WhatsApp: 321 853 4851"; document.getElementById("estadoContacto").replaceChildren(contacto);}
     renderizarMenu();actualizarCarrito();
   })();
   </script>
 
-  <!-- Evita tapar la portada con el botón flotante de WhatsApp. -->
+
   <script>
-    if ('IntersectionObserver' in window) {
-      const observadorInicio = new IntersectionObserver(([entrada]) => {
-        document.body.classList.toggle('inicio-visible', entrada.isIntersecting);
-      });
-      observadorInicio.observe(document.getElementById('inicio'));
-    } else {
-      document.body.classList.remove('inicio-visible');
-    }
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('inicio-visible', entry.isIntersecting);
+    });
+    heroObserver.observe(document.getElementById('inicio'));
   </script>
-
-  <!-- ========================================================
-       CARGA SEGURA DE PORTADA
-       La imagen está en imagenes/portada.jpg, según el repositorio actual.
-       La composición se activa solo cuando la imagen cargó bien.
-       Si falta la imagen, los textos y botones siguen visibles.
-       ======================================================== -->
-  <script id="cargaPortadaMovil">
-    (() => {
-      const pantallaMovil = window.matchMedia('(max-width: 720px)');
-      let cargaIniciada = false;
-
-      function cargarPortada() {
-        if (!pantallaMovil.matches || cargaIniciada) return;
-        cargaIniciada = true;
-        const portada = new Image();
-        portada.onload = () => {
-          if (portada.naturalWidth > 0 && portada.naturalHeight > 0) {
-            document.documentElement.classList.add('portada-cargada');
-          }
-        };
-        portada.onerror = () => {
-          cargaIniciada = false;
-          document.documentElement.classList.remove('portada-cargada');
-          console.warn('No se encontró imagenes/portada.jpg. Se mantiene el inicio con textos y botones visibles.');
-        };
-        portada.src = './imagenes/portada.jpg?v=3';
-      }
-
-      cargarPortada();
-      if (pantallaMovil.addEventListener) {
-        pantallaMovil.addEventListener('change', cargarPortada);
-      } else {
-        pantallaMovil.addListener(cargarPortada);
-      }
-    })();
-  </script>
-
 </body>
 </html>
