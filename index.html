@@ -1134,6 +1134,17 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
 @media(max-width:720px){.hero{aspect-ratio:2/1;height:auto;min-height:0;max-height:none;background-size:100% 100%}}
 
 .grupo-menu { scroll-margin-top: 16px; }
+
+    /* Personalización de pizzas: precio individual y total en vivo. */
+    .ingredientes-pizza {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .ingredientes-pizza label {display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:7px;align-items:center;padding:10px 8px;border:1px solid #444;border-radius:9px;background:#151515;cursor:pointer;min-height:44px}
+    .ingredientes-pizza label:has(input:checked) {border-color:var(--principal);background:#29230f}
+    .ingredientes-pizza input {margin:0}
+    .ingredientes-pizza .pizza-costo {color:var(--principal);white-space:nowrap;font-size:12px}
+    .pizza-resumen,.pizza-total {grid-column:1/-1;font-size:13px}
+    .pizza-resumen {color:#bbb}
+    .ingredientes-pizza .pizza-total {padding:10px 0 0;border-top:1px solid #555;font-size:16px}
+    @media(max-width:480px){.ingredientes-pizza{grid-template-columns:1fr}}
     </style>
 </head>
 
@@ -1634,7 +1645,7 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
     "id": "leag-26",
     "categoria": "Pizzas",
     "nombre": "Pizza jamón y queso · Pequeña",
-    "descripcion": "Jamón y queso. Puedes añadir ingredientes a tu gusto.",
+    "descripcion": "Jamón y queso. Elige + para ver los 12 adicionales disponibles y sus precios.",
     "precio": 12000,
     "extra": 4000
   },
@@ -1642,7 +1653,7 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
     "id": "leag-27",
     "categoria": "Pizzas",
     "nombre": "Pizza jamón y queso · Mediana",
-    "descripcion": "Jamón y queso. Puedes añadir ingredientes a tu gusto.",
+    "descripcion": "Jamón y queso. Elige + para ver los 12 adicionales disponibles y sus precios.",
     "precio": 22000,
     "extra": 8000
   },
@@ -1650,7 +1661,7 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
     "id": "leag-28",
     "categoria": "Pizzas",
     "nombre": "Pizza jamón y queso · Familiar",
-    "descripcion": "Jamón y queso. Puedes añadir ingredientes a tu gusto.",
+    "descripcion": "Jamón y queso. Elige + para ver los 12 adicionales disponibles y sus precios.",
     "precio": 42000,
     "extra": 16000
   },
@@ -1957,12 +1968,37 @@ header{background:rgba(8,8,8,.78);backdrop-filter:blur(18px)}
         const nota=document.createElement("textarea");nota.placeholder="Ejemplo: sin cebolla, salsa aparte";nota.maxLength=180;
         label.append(nota);
         const extras=[];
-        if(p.extra){const grupo=document.createElement("div");grupo.className="ingredientes-pizza"; const encabezado=document.createElement("strong");encabezado.textContent="Pizza a tu gusto · adicionales "+formato(p.extra)+" cada uno";grupo.append(encabezado);for(const ing of ["Carne","Pollo","Tocineta","Chorizo","Butifarra","Pepperoni","Salchicha ranchera","Jamón","Queso","Champiñones","Cebolla","Piña"]){const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.value=ing;l.append(c,document.createTextNode(" "+ing));grupo.append(l);extras.push(c);c.onchange=()=>{precio.textContent=formato(p.precio+extras.filter(x=>x.checked).length*p.extra);};}detalles.append(grupo);}
+        if (p.extra) {
+          const grupo = document.createElement("div");
+          grupo.className = "ingredientes-pizza";
+          const encabezado = document.createElement("strong");
+          encabezado.textContent = "Pizza a tu gusto · Elige tus adicionales";
+          const base = document.createElement("p");
+          base.className = "pizza-resumen";
+          base.textContent = "Precio base: " + formato(p.precio) + " · Cada adicional: " + formato(p.extra);
+          grupo.append(encabezado, base);
+          for (const ing of ["Carne","Pollo","Tocineta","Chorizo","Butifarra","Pepperoni","Salchicha ranchera","Jamón","Queso","Champiñones","Cebolla","Piña"]) {
+            const l = document.createElement("label"), c = document.createElement("input");
+            c.type = "checkbox"; c.value = ing;
+            const nombre = document.createElement("span"); nombre.textContent = ing;
+            const costo = document.createElement("span"); costo.className = "pizza-costo"; costo.textContent = "+" + formato(p.extra);
+            l.append(c, nombre, costo); grupo.append(l); extras.push(c);
+          }
+          const totalPizza = document.createElement("strong");
+          totalPizza.className = "pizza-total"; totalPizza.setAttribute("aria-live", "polite");
+          const actualizarPizza = () => {
+            const total = p.precio + extras.filter(x => x.checked).length * p.extra;
+            precio.textContent = formato(total);
+            totalPizza.textContent = "Total de tu pizza: " + formato(total);
+          };
+          extras.forEach(c => c.addEventListener("change", actualizarPizza));
+          grupo.append(totalPizza); actualizarPizza(); detalles.append(grupo);
+        }
         const filaAcciones=document.createElement("div");filaAcciones.className="detalle-acciones";
         const indicacion=document.createElement("span");indicacion.style.cssText="font-size:12px;color:#aaa";indicacion.textContent="Personaliza antes de agregar";
         const agregar=document.createElement("button");agregar.type="button";agregar.className="sumar-plato";agregar.textContent="🛒 Agregar al carrito";
         agregar.addEventListener("click",()=>{
-          const elegidos=extras.filter(x=>x.checked).map(x=>x.value);const unitario=p.precio+elegidos.length*(p.extra||0);const n=[elegidos.length?"Adicionales: "+elegidos.join(", "):"",nota.value.trim()].filter(Boolean).join(" | ");const key=`${p.id}||${n}`;
+          const elegidos=extras.filter(x=>x.checked).map(x=>x.value);const unitario=p.precio+elegidos.length*(p.extra||0);const n=[elegidos.length?"Adicionales: "+elegidos.map(ing => ing + " (+" + formato(p.extra) + ")").join(", "):"",nota.value.trim()].filter(Boolean).join(" | ");const key=`${p.id}||${n}`;
           const anterior=carrito.get(key);
           carrito.set(key,{id:p.id,nota:n,precio:unitario,cantidad:(anterior?.cantidad||0)+1});
           guardar();actualizarCarrito();volarAlCarrito(agregar);
